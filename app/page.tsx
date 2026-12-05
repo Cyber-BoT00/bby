@@ -17,7 +17,6 @@ import {
   RotateCcw,
   X,
   Download,
-  Sparkles,
   Smartphone,
   Monitor,
   CheckCircle2,
@@ -815,8 +814,8 @@ function SitePreloadGate({
 
       <div className="relative z-10 w-full max-w-md bg-[#FFC8DF]/95 backdrop-blur-md p-8 rounded-[2.4rem] border border-rose-300 shadow-[0_24px_70px_rgba(236,72,153,0.28)] text-center space-y-6">
         <motion.div
-          animate={{ scale: [1, 1.14, 1], rotate: [-6, 6, -6] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ scale: [1, 1.12, 1], rotate: [-5, 5, -5] }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
           className="text-5xl select-none inline-block"
         >
           🌸
@@ -879,6 +878,10 @@ function SitePreloadGate({
   );
 }
 
+/**
+ * Metallic heart with "PRITI 🌺" name badge, sticked flowers around the heart,
+ * and a calm, subtle heartbeat pulse.
+ */
 function HeartbeatPulseModal({
   open,
   onClose,
@@ -908,46 +911,104 @@ function HeartbeatPulseModal({
             Back
           </button>
 
-          <div className="relative z-10 w-[86vmin] h-[86vmin] flex items-center justify-center pointer-events-none select-none">
-            {[0, 0.22].map((delayOffset, ringIdx) => (
-              <motion.div
-                key={ringIdx}
-                animate={{
-                  scale: [0.85, 1.38],
-                  opacity: [0.65, 0],
-                }}
-                transition={{
-                  duration: 1.25,
-                  repeat: Infinity,
-                  delay: delayOffset,
-                  times: [0, 1],
-                  ease: 'easeOut',
-                }}
-                className="absolute inset-8 rounded-full border-4 border-rose-400/70"
-              />
-            ))}
-
+          <div className="relative z-10 w-[84vmin] h-[84vmin] flex items-center justify-center pointer-events-none select-none">
+            {/* Subtle outer pulse ring */}
             <motion.div
               animate={{
-                scale: [1, 1.18, 1.02, 1.24, 1],
-                x: [0, -3, 3, -4, 0],
-                y: [0, -2, 1, -3, 0],
-                rotate: [0, -1.5, 1.5, -2, 0],
+                scale: [0.96, 1.08],
+                opacity: [0.35, 0],
               }}
               transition={{
-                duration: 1.25,
+                duration: 1.7,
                 repeat: Infinity,
-                times: [0, 0.16, 0.3, 0.48, 1],
+                ease: 'easeOut',
+              }}
+              className="absolute inset-10 rounded-full border-2 border-rose-400/50"
+            />
+
+            {/* Gentle, subtle heartbeat */}
+            <motion.div
+              animate={{
+                scale: [1, 1.045, 1.01, 1.06, 1],
+              }}
+              transition={{
+                duration: 1.7,
+                repeat: Infinity,
+                times: [0, 0.18, 0.32, 0.5, 1],
                 ease: 'easeInOut',
               }}
               className="relative w-full h-full flex items-center justify-center"
             >
+              {/* Flowers Sticked Directly Around the Metallic Heart */}
+              <span className="absolute top-[12%] left-[18%] -rotate-12 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🌸
+              </span>
+              <span className="absolute top-[12%] right-[18%] rotate-12 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🌷
+              </span>
+              <span className="absolute top-[36%] left-[8%] -rotate-20 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🌺
+              </span>
+              <span className="absolute top-[36%] right-[8%] rotate-20 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🌹
+              </span>
+              <span className="absolute bottom-[16%] left-[25%] -rotate-12 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🪷
+              </span>
+              <span className="absolute bottom-[16%] right-[25%] rotate-12 text-4xl sm:text-5xl z-20 drop-shadow-md">
+                🌸
+              </span>
+
+              {/* Metallic Gradient Heart SVG */}
               <svg
                 viewBox="0 0 24 24"
-                className="w-full h-full fill-rose-500 drop-shadow-[0_24px_70px_rgba(225,29,72,0.45)]"
+                className="w-full h-full drop-shadow-[0_24px_65px_rgba(190,24,93,0.42)]"
               >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                <defs>
+                  <linearGradient
+                    id="metallicPritiHeart"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#fda4af" />
+                    <stop offset="28%" stopColor="#f43f5e" />
+                    <stop offset="55%" stopColor="#be123c" />
+                    <stop offset="80%" stopColor="#fb7185" />
+                    <stop offset="100%" stopColor="#9f1239" />
+                  </linearGradient>
+                  <linearGradient
+                    id="metallicSheen"
+                    x1="15%"
+                    y1="5%"
+                    x2="85%"
+                    y2="85%"
+                  >
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+                    <stop offset="45%" stopColor="#ffe4e6" stopOpacity="0.12" />
+                    <stop offset="100%" stopColor="#881337" stopOpacity="0.25" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  fill="url(#metallicPritiHeart)"
+                  stroke="#ffe4e6"
+                  strokeWidth="0.35"
+                />
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  fill="url(#metallicSheen)"
+                />
               </svg>
+
+              {/* Attractive Metallic Name Plate: PRITI 🌺 */}
+              <div className="relative z-20 -mt-6 px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-100 via-pink-50 to-rose-200 border-2 border-rose-200 shadow-[0_10px_28px_rgba(136,19,55,0.45)] flex items-center gap-2">
+                <span className="text-2xl sm:text-4xl font-black tracking-[0.14em] text-rose-900">
+                  PRITI
+                </span>
+                <span className="text-2xl sm:text-4xl">🌺</span>
+              </div>
             </motion.div>
           </div>
         </motion.div>
@@ -1683,7 +1744,6 @@ function LovelyBeatCard({
         isEven ? 'md:flex-row' : 'md:flex-row-reverse'
       } items-center justify-center gap-10 md:gap-14`}
     >
-      {/* Image Card with Single Big Related Emoji Centered on Top Border Moving Opposite */}
       <div className="relative shrink-0 w-full max-w-[348px] sm:max-w-[378px]">
         <motion.span
           animate={{
@@ -1773,7 +1833,6 @@ function LovelyBeatCard({
         </motion.div>
       </div>
 
-      {/* Topic Card with Single Big Related Emoji Centered on Top Border Moving Opposite */}
       <motion.div
         initial={{ opacity: 0, x: isEven ? 20 : -20 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -2087,7 +2146,6 @@ export default function StoryPage() {
             transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
             className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFD8E8] text-xs sm:text-sm font-bold text-rose-700 mb-6 border border-rose-300/80"
           >
-            <Sparkles size={14} className="text-rose-500" />
             {hero.badge}
           </motion.span>
 
